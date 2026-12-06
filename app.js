@@ -258,6 +258,11 @@ const GALLERY_PHOTOS = [
     src: 'assets/img/tour-tranquilidad-3.jpg',
     caption: 'Aventura guiada en las 7 cascadas de La Tranquilidad',
     className: ''
+  },
+  {
+    src: 'assets/img/tour-pueblo-hotel.jpg',
+    caption: 'Hoteles campestres con convenio en Pueblo Bello',
+    className: ''
   }
 ];
 
@@ -528,14 +533,23 @@ function openTourModal(tourId) {
   document.body.style.overflow = 'hidden';
 }
 
+function syncBodyScrollLock() {
+  const anyOpen = !tourModal.hidden || !lightbox.hidden;
+  document.body.style.overflow = anyOpen ? 'hidden' : '';
+}
+
 function closeTourModal() {
   tourModal.hidden = true;
-  document.body.style.overflow = '';
+  syncBodyScrollLock();
 }
 
 modalClose.addEventListener('click', closeTourModal);
 tourModal.addEventListener('click', (e) => {
   if (e.target === tourModal) closeTourModal();
+});
+
+document.querySelectorAll('.site-footer [data-open-tour]').forEach((btn) => {
+  btn.addEventListener('click', () => openTourModal(btn.dataset.openTour));
 });
 
 /* ==========================================================================
@@ -547,14 +561,15 @@ const lightboxImg = document.getElementById('lightboxImg');
 const lightboxCaption = document.getElementById('lightboxCaption');
 const lightboxClose = document.getElementById('lightboxClose');
 
-galleryGrid.innerHTML = GALLERY_PHOTOS.map(
-  (photo, index) => `
-    <button type="button" class="gallery-item ${photo.className}" data-photo-index="${index}" aria-label="Ver fotografía: ${photo.caption}">
-      <img src="${photo.src}" alt="${photo.caption}" loading="lazy" />
+galleryGrid.innerHTML = GALLERY_PHOTOS.map((photo, index) => {
+  const safeCaption = escapeAttr(photo.caption);
+  return `
+    <button type="button" class="gallery-item ${photo.className}" data-photo-index="${index}" aria-label="Ver fotografía: ${safeCaption}">
+      <img src="${photo.src}" alt="${safeCaption}" loading="lazy" />
       <span class="gallery-caption">${photo.caption}</span>
     </button>
-  `
-).join('');
+  `;
+}).join('');
 
 galleryGrid.querySelectorAll('[data-photo-index]').forEach((item) => {
   item.addEventListener('click', () => {
@@ -563,13 +578,13 @@ galleryGrid.querySelectorAll('[data-photo-index]').forEach((item) => {
     lightboxImg.alt = photo.caption;
     lightboxCaption.textContent = photo.caption;
     lightbox.hidden = false;
-    document.body.style.overflow = 'hidden';
+    syncBodyScrollLock();
   });
 });
 
 function closeLightbox() {
   lightbox.hidden = true;
-  document.body.style.overflow = '';
+  syncBodyScrollLock();
 }
 
 lightboxClose.addEventListener('click', closeLightbox);
@@ -577,80 +592,20 @@ lightbox.addEventListener('click', (e) => {
   if (e.target === lightbox) closeLightbox();
 });
 
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    if (!tourModal.hidden) closeTourModal();
-    if (!privacyModal.hidden) closePrivacyModal();
-    if (!lightbox.hidden) closeLightbox();
-  }
-});
-
 /* ==========================================================================
-   4b. Privacy Policy Modal (Ley 1581 de 2012 — Habeas Data)
+   4b. Keyboard Escape Handler & Privacy Consent Reference
    ========================================================================== */
-const privacyModal = document.getElementById('privacyModal');
-const privacyModalClose = document.getElementById('privacyModalClose');
-const acceptPrivacyBtn = document.getElementById('acceptPrivacyBtn');
-const printPrivacyBtn = document.getElementById('printPrivacyBtn');
 const privacyConsent = document.getElementById('privacyConsent');
 
-function openPrivacyModal() {
-  privacyModal.hidden = false;
-  document.body.style.overflow = 'hidden';
-}
-
-function closePrivacyModal() {
-  privacyModal.hidden = true;
-  document.body.style.overflow = '';
-}
-
-document.querySelectorAll('[data-open-privacy]').forEach((trigger) => {
-  trigger.addEventListener('click', openPrivacyModal);
-});
-
-privacyModalClose.addEventListener('click', closePrivacyModal);
-privacyModal.addEventListener('click', (e) => {
-  if (e.target === privacyModal) closePrivacyModal();
-});
-
-acceptPrivacyBtn.addEventListener('click', () => {
-  if (privacyConsent) {
-    privacyConsent.checked = true;
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    if (!lightbox.hidden) closeLightbox();
+    else if (!tourModal.hidden) closeTourModal();
+    else if (mainNav.classList.contains('open')) {
+      mainNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }
   }
-  closePrivacyModal();
-});
-
-printPrivacyBtn.addEventListener('click', () => {
-  const content = document.getElementById('privacyPolicyContent').innerHTML;
-  const win = window.open('', '_blank', 'width=820,height=900');
-  if (!win) {
-    window.print();
-    return;
-  }
-  win.document.write(`<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <title>Política de Privacidad — Fogata Ecotravel (ECOTRAVEL PB S.A.S.)</title>
-  <style>
-    body { font-family: Georgia, serif; color: #1F1814; max-width: 760px; margin: 36px auto; padding: 0 24px; line-height: 1.65; }
-    h1 { font-size: 24px; margin: 0 0 6px; color: #1C4A38; }
-    .meta { font-family: Arial, sans-serif; font-size: 13px; color: #5C5048; margin-bottom: 24px; padding-bottom: 14px; border-bottom: 2px solid #1C4A38; }
-    h3 { font-size: 16px; color: #1C4A38; margin: 20px 0 6px; }
-    p, li { font-family: Arial, sans-serif; font-size: 14px; color: #2b2420; }
-    ul { padding-left: 20px; }
-    li { margin-bottom: 6px; }
-  </style>
-</head>
-<body>
-  <h1>Política de Privacidad y Tratamiento de Datos Personales</h1>
-  <div class="meta"><strong>ECOTRAVEL PB S.A.S.</strong> (Fogata Ecotravel) · NIT 901795856-7 · RNT N.º 194964 · Cr 4 # 8-6, Barrio El Carmen, Pueblo Bello, Cesar · ecotravelpb@gmail.com · (+57) 311 397 6688</div>
-  ${content}
-</body>
-</html>`);
-  win.document.close();
-  win.focus();
-  win.print();
 });
 
 /* ==========================================================================
@@ -666,8 +621,16 @@ const sendEmailBtn = document.getElementById('sendEmailBtn');
 const formFeedback = document.getElementById('formFeedback');
 const travelDateInput = document.getElementById('travelDate');
 
-// Set minimum selectable date to today
-const todayISO = new Date().toISOString().split('T')[0];
+// Set minimum selectable date using local timezone (Colombia / user local date)
+function getLocalTodayISO() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+const todayISO = getLocalTodayISO();
 if (travelDateInput) {
   travelDateInput.min = todayISO;
 }
@@ -800,6 +763,32 @@ function validateAndCollectForm() {
 
   if (!fullName || !phone || !tour || !date || !people) {
     setFeedback('Por favor completa todos los campos obligatorios marcados con *.', 'error');
+    return null;
+  }
+
+  const phoneDigits = phone.replace(/\D/g, '');
+  if (phoneDigits.length < 7 || phoneDigits.length > 15) {
+    setFeedback('Ingresa un número de celular o WhatsApp válido (mínimo 7 dígitos).', 'error');
+    document.getElementById('phone').focus();
+    return null;
+  }
+
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    setFeedback('El correo electrónico ingresado no parece válido.', 'error');
+    document.getElementById('email').focus();
+    return null;
+  }
+
+  if (date < getLocalTodayISO()) {
+    setFeedback('La fecha tentativa de viaje no puede ser anterior a hoy.', 'error');
+    travelDateInput.focus();
+    return null;
+  }
+
+  const peopleNum = Number(people);
+  if (!Number.isInteger(peopleNum) || peopleNum < 1 || peopleNum > 50) {
+    setFeedback('El número de personas debe estar entre 1 y 50.', 'error');
+    document.getElementById('peopleCount').focus();
     return null;
   }
 
