@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Sello Colombia Destinos de Paz">
+  <defs>
+    <path id="topArc" d="M 38,120 A 82,82 0 1,1 202,120" />
+    <path id="bottomArc" d="M 206,120 A 86,86 0 1,1 34,120" />
+  </defs>
+  <!-- Outer green badge ring -->
+  <circle cx="120" cy="120" r="114" fill="#23A447" />
+  <!-- Inner white core -->
+  <circle cx="120" cy="120" r="72" fill="#FFFFFF" />
+  <!-- Tricolor thin decorative arc -->
+  <circle cx="120" cy="120" r="67" fill="none" stroke="#F4B400" stroke-width="3.2" stroke-dasharray="140 285" stroke-dashoffset="35" />
+  <circle cx="120" cy="120" r="67" fill="none" stroke="#1E56A0" stroke-width="3.2" stroke-dasharray="140 285" stroke-dashoffset="-105" />
+  <circle cx="120" cy="120" r="67" fill="none" stroke="#D92D52" stroke-width="3.2" stroke-dasharray="145 285" stroke-dashoffset="-245" />
+  <!-- Circular text -->
+  <text fill="#FFFFFF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="22" letter-spacing="7">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">COLOMBIA</textPath>
+  </text>
+  <text fill="#FFFFFF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="700" font-size="16.5" letter-spacing="3.5">
+    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">DESTINOS DE PAZ</textPath>
+  </text>
+  <!-- Minimalist white flower & open hand emblem -->
+  <g fill="none" stroke="#6B3E26" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Flower petals -->
+    <path d="M126 105 C120 90 124 72 136 72 C146 72 145 88 134 101" fill="#FFFFFF" />
+    <path d="M134 101 C147 89 162 91 163 102 C164 112 148 115 135 110" fill="#FFFFFF" />
+    <path d="M135 110 C147 115 152 128 142 134 C133 139 124 126 125 114" fill="#FFFFFF" />
+    <path d="M125 114 C112 123 99 119 101 108 C103 98 117 100 126 105" fill="#FFFFFF" />
+    <path d="M126 105 C111 98 103 84 112 78 C120 72 128 87 129 101" fill="#FFFFFF" />
+    <!-- Center stamens -->
+    <circle cx="130" cy="106" r="3" fill="#D9531E" stroke="none" />
+    <!-- Small bud on left -->
+    <path d="M108 134 C104 123 96 116 88 114" />
+    <path d="M88 114 C82 108 86 101 94 104 C98 106 96 113 88 114 Z" fill="#FFFFFF" />
+    <!-- Stem -->
+    <path d="M127 118 C123 128 119 136 117 142" />
+    <!-- Open welcoming hand -->
+    <path d="M74 142 C82 140 94 143 106 144 C118 145 129 139 141 139 C150 139 158 144 164 149" fill="#FFFFFF" />
+    <path d="M74 142 C80 151 94 157 112 158 C128 159 144 157 160 153" />
+    <path d="M82 145 C90 148 98 150 107 151" />
+  </g>
+</svg>
